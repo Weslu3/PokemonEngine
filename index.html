@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gym Leader Team Engine</title>
+  <meta name="description" content="An advanced rule-based Pokémon Gym Leader team builder powered by PokéAPI and evolution chain deduplication.">
+</head>
+<body>
+  <!-- Ambient background glow orbs -->
+  <div class="ambient-glow orb-1"></div>
+  <div class="ambient-glow orb-2"></div>
+  <div class="ambient-glow orb-3"></div>
+
+  <div class="wrap">
+    <h2 class="sr-only">Gym Leader Team Engine v5 — evolution-chain deduplication, fully-evolved only</h2>
+    
+    <!-- Title banner -->
+    <header class="hdr">
+      <div class="badge-container">
+        <div class="badge-glow"></div>
+        <div class="badge-ring-outer"></div>
+        <div class="badge-ring-inner"></div>
+        <div class="badge-crest">
+          <div class="mini-pokeball"></div>
+        </div>
+      </div>
+      <h1 class="hdr-title">GYM LEADER TEAM ENGINE</h1>
+      <p class="hdr-sub">Rule-Based Selection &nbsp;·&nbsp; PokéAPI Datasets &nbsp;·&nbsp; Balanced Composition</p>
+    </header>
+
+    <!-- Control Panel card -->
+    <div class="form-card">
+      <div class="form-row">
+        <div class="field">
+          <label for="regionSel">Region Selection</label>
+          <div class="select-wrapper">
+            <select id="regionSel">
+              <option value="">— select —</option>
+              <option value="kanto">Kanto (Gen 1)</option>
+              <option value="johto">Johto (Gen 2)</option>
+              <option value="hoenn">Hoenn (Gen 3)</option>
+              <option value="sinnoh">Sinnoh (Gen 4)</option>
+              <option value="unova">Unova (Gen 5)</option>
+              <option value="kalos">Kalos (Gen 6)</option>
+              <option value="alola">Alola (Gen 7)</option>
+              <option value="galar">Galar (Gen 8)</option>
+              <option value="paldea">Paldea (Gen 9)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="typeSel">Type Specialization</label>
+          <div class="select-wrapper">
+            <select id="typeSel">
+              <option value="">— select —</option>
+              <option value="normal">Normal</option>
+              <option value="fire">Fire</option>
+              <option value="water">Water</option>
+              <option value="electric">Electric</option>
+              <option value="grass">Grass</option>
+              <option value="ice">Ice</option>
+              <option value="fighting">Fighting</option>
+              <option value="poison">Poison</option>
+              <option value="ground">Ground</option>
+              <option value="flying">Flying</option>
+              <option value="psychic">Psychic</option>
+              <option value="bug">Bug</option>
+              <option value="rock">Rock</option>
+              <option value="ghost">Ghost</option>
+              <option value="dragon">Dragon</option>
+              <option value="dark">Dark</option>
+              <option value="steel">Steel</option>
+              <option value="fairy">Fairy</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      
+      <div class="form-actions">
+        <!-- Global Sprite Toggle -->
+        <div class="toggle-wrap">
+          <label class="switch">
+            <input type="checkbox" id="spriteToggle">
+            <span class="slider"></span>
+          </label>
+          <span class="toggle-label">Retro Sprite Mode</span>
+        </div>
+        
+        <button class="gen-btn" id="genBtn">
+          <i class="ti ti-sword" aria-hidden="true"></i> Assemble Team
+        </button>
+      </div>
+    </div>
+
+    <!-- OS-Style Status Console Loader -->
+    <div class="status-wrap">
+      <div id="loader" class="terminal-box" style="display: none;">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <span class="terminal-title">System v5 - Status Console</span>
+        </div>
+        <div class="terminal-body">
+          <div class="pokeball-loader"></div>
+          <div id="loaderText" class="terminal-text">Connecting to PokéAPI...</div>
+        </div>
+      </div>
+      <div class="status" id="status">Select a region and type specialization to begin.</div>
+    </div>
+
+    <!-- Output sections -->
+    <div id="summaryStrip" style="display:none" class="summary-strip"></div>
+    <div id="teamGrid" class="team-grid"></div>
+    
+    <!-- Defensive Analysis Grid -->
+    <div id="defenseCard" style="display:none" class="info-card">
+      <div class="info-title"><i class="ti ti-shield-alert" aria-hidden="true"></i> Defensive Type Coverage</div>
+      <div class="defense-desc">Analysis of how the team takes damage from all 18 Pokémon attacking types. Hover over badges to see exactly which team members are vulnerable, resistant, or immune.</div>
+      <div id="defenseGrid" class="defense-grid"></div>
+    </div>
+    
+    <div id="modelCard" style="display:none" class="info-card"></div>
+    <div id="expCard" style="display:none" class="info-card"></div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
